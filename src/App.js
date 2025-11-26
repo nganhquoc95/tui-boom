@@ -1,13 +1,12 @@
 import React, { useState } from 'react';
+import getRandomInt from './utils/get-random-int';
+import TuiBoom from './components/TuiBoom';
 import './App.css';
-import tuibom from './assets/tuibom.json';
+import tuibomData from './assets/tuibom.json';
 
-function getRandomInt(max) {
-  return Math.floor(Math.random() * max);
-}
 
 function pickEntry() {
-  const entry = tuibom[getRandomInt(tuibom.length)];
+  const entry = tuibomData[getRandomInt(tuibomData.length)];
   // pick a chars string from the entry (usually first element)
   const charsStr = Array.isArray(entry.chars) && entry.chars.length > 0 ? entry.chars[0] : '';
   return { entry, display: charsStr };
@@ -30,34 +29,21 @@ function App() {
   return (
     <div className="App">
       <main className="container">
-        <h1 className="title">BỐC LỘC ĐẦU NĂM</h1>
+        <h1 className="title">BỐC TÚI MÙ</h1>
 
         <button
           className={`draw-button ${shaking ? 'shaking' : ''}`}
           onClick={draw}
-          aria-label="Bốc lộc đầu năm"
+          aria-label="Xin lộc"
         >
-          BỐC LỘC ĐẦU NĂM
+          Xin lộc
         </button>
 
         <div className="stage">
           {result ? (
-            <div className="result-card">
-              <div className="big-char" key={result.display}>
-                {result.display}
-              </div>
-
-              <div className="meta">
-                <div className="meaning"><strong>Nghĩa:</strong> {result.entry.meaning}</div>
-                <div className="advice"><strong>Lời khuyên:</strong> {result.entry.advice}</div>
-              </div>
-
-              <div className="actions">
-                <button className="retry-button" onClick={draw}>Bốc lại</button>
-              </div>
-            </div>
+            <TuiBoom entry={result.entry} display={result.display} onRetry={draw} />
           ) : (
-            <div className="placeholder">Nhấn nút để bốc lộc</div>
+            <div className="placeholder">Nhấn nút để bốc túi mù</div>
           )}
         </div>
       </main>
