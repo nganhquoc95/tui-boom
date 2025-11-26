@@ -36,3 +36,103 @@
     transform: rotate(360deg);
   }
 }
+
+/* --- New styles for Bốc lộc UI --- */
+.container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 24px;
+  background: linear-gradient(180deg,#f7efe6 0%, #fff 100%);
+  color: #222;
+}
+
+.title {
+  font-size: 22px;
+  letter-spacing: 2px;
+}
+
+.draw-button {
+  background: #e63946;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+  transition: transform .12s ease;
+}
+
+.draw-button:active { transform: translateY(2px); }
+
+.shaking {
+  animation: shake 0.7s ease;
+}
+
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-10px) rotate(-6deg); }
+  50% { transform: translateX(8px) rotate(6deg); }
+  75% { transform: translateX(-6px) rotate(-3deg); }
+  100% { transform: translateX(0); }
+}
+
+.stage {
+  width: 100%;
+  max-width: 520px;
+}
+
+.placeholder {
+  padding: 36px 18px;
+  background: #fffefc;
+  border-radius: 12px;
+  border: 1px dashed #ddd;
+  color: #666;
+}
+
+.result-card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: center;
+}
+
+.big-char {
+  font-size: 96px;
+  line-height: 1;
+  font-weight: 700;
+  transform-origin: center;
+  animation: pop .5s ease;
+}
+
+@keyframes pop {
+  0% { transform: scale(0.3); opacity: 0; }
+  60% { transform: scale(1.06); opacity: 1; }
+  100% { transform: scale(1); }
+}
+
+.meta { width: 100%; text-align: left; }
+.meta .meaning, .meta .advice { margin: 6px 0; }
+
+.actions { display:flex; gap:10px; }
+.retry-button {
+  background: #2a9d8f;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+@media (max-width: 420px) {
+  .big-char { font-size: 64px; }
+  .title { font-size: 18px; }
+}
